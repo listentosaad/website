@@ -199,9 +199,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .stat-value { font-size: clamp(56px, 6vw, 96px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 15px; color: var(--muted); }
 
-.rows { display: grid; grid-template-columns: 1fr; gap: 8px; }
-@media (min-width: 640px) { .rows { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) { .rows { grid-template-columns: repeat(4, 1fr); } }
+.rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 1080px) { .rows { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .row {
   display: flex;
   flex-direction: column;
@@ -218,6 +217,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .row-status.is-live { color: var(--accent); }
 .row-title { font-size: clamp(22px, 1vw + 16px, 26px); font-weight: 600; }
 .row-desc { font-size: 15px; line-height: 1.7; color: var(--soft); }
+/* Compact cards so two fit side by side on a phone. */
+.row-head, .row-desc { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .row { gap: 8px; padding: 16px 14px; }
+  .row-status { font-size: 11px; }
+  .row-title { font-size: 17px; line-height: 1.4; }
+  .row-desc { font-size: 13px; }
+}
+@media (max-width: 359px) {
+  .row { padding-inline: 9px; }
+  .row-status { font-size: 10px; }
+}
 
 /* ---------- Solo products ---------- */
 

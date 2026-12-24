@@ -51,7 +51,7 @@ export const teamProducts: Product[] = [
   },
   {
     status: 'متاح الآن · jobs.wjihub.com',
-    title: 'منصة التوظيف «وجيه»',
+    title: 'منصة التوظيف',
     description: 'تربط الشركات الناشئة بالباحثين عن فرص تدريب وتوظيف تعزز مساراتهم المهنية.',
     href: 'https://jobs.wjihub.com',
   },
