@@ -48,12 +48,6 @@ export const teamProducts: Product[] = [
     href: 'https://wjihub.com',
   },
   {
-    status: 'متاح الآن · leadership.wjihub.com',
-    title: 'مقياس المؤسس',
-    description: 'تقييم ذاتي عربي مبني على IPIP-NEO، يساعد المؤسس على فهم نمطه القيادي ومجالات تأثيره.',
-    href: 'https://leadership.wjihub.com',
-  },
-  {
     status: 'متاح الآن · jobs.wjihub.com',
     title: 'منصة التوظيف «وجيه»',
     description: 'تربط الشركات الناشئة بالباحثين عن فرص تدريب وتوظيف تعزز مساراتهم المهنية.',
@@ -66,6 +60,24 @@ export const teamProducts: Product[] = [
     href: 'https://booking.wjihub.com/',
   },
   {
+    status: 'متاح الآن · wjihub.com/incubator',
+    title: 'منتج الحاضنة',
+    description: 'متابعة الشركات في حاضنة وادي جدة والربط مع المستشارين مع غرفة بيانات مخصصة لكل شركة، ومتابعة الدفعات المالية وإدارة الشركات لميزانياتها.',
+    href: 'https://wjihub.com/incubator',
+  },
+  {
+    status: 'متاح الآن · events.wjihub.com',
+    title: 'منصة حجز قاعات الفعاليات',
+    description: 'لحجز قاعات الفعاليات، مع أتمتة عمليات الحجز وتسهيلها للعملاء بدلًا من حجزها يدويًا بمحادثة واتساب.',
+    href: 'https://events.wjihub.com/',
+  },
+  {
+    status: 'متاح الآن · leadership.wjihub.com',
+    title: 'مقياس المؤسس',
+    description: 'تقييم ذاتي عربي مبني على IPIP-NEO، يساعد المؤسس على فهم نمطه القيادي ومجالات تأثيره.',
+    href: 'https://leadership.wjihub.com',
+  },
+  {
     status: 'منتج داخلي',
     title: 'منصة «تم»',
     description: 'منصة لإدارة مهام الفريق ومشاريعه، ومتابعة الحضور والأهداف وتقييم الأداء، وتدعم الربط مع أدوات الذكاء الاصطناعي.',
@@ -74,11 +86,6 @@ export const teamProducts: Product[] = [
     status: 'نسخة تجريبية داخلية',
     title: 'وكيل واتساب «وجيه»',
     description: 'دعم فني للمستفيدين مدعوم بالذكاء الاصطناعي',
-  },
-  {
-    status: 'منتج داخلي',
-    title: 'منتج الحاضنة',
-    description: 'متابعة الشركات في حاضنة وادي جدة والربط مع المستشارين مع غرفة بيانات مخصصة لكل شركة',
   },
 ];
 
@@ -96,10 +103,10 @@ export const featuredSolo = {
 
 export const soloProducts: Product[] = [
   {
-    status: 'تطبيق Mac · استخدام شخصي، يُطلق للجمهور قريبًا',
-    title: 'Sequence',
-    description: 'للاستماع إلى روايات أكسفورد، يجمع الفصول تلقائيًا لتجربة استماع أسهل.',
-    ltr: true,
+    status: 'متاح الآن · kunnash.alrefaai.com',
+    title: 'كُنّاش',
+    description: 'التطبيق الأكثر بدهية لمتابعة مهامك اليومية، يرتبط بـ Claude دون رسوم إضافية.',
+    href: 'https://kunnash.alrefaai.com/',
   },
   {
     status: 'تطبيق Mac · استخدام شخصي، يُطلق للجمهور قريبًا',
@@ -171,7 +178,7 @@ export const footerTagline = 'مدير منتجات وشريك مؤسس في ن�
 export const footerNote = '© 2026، كل الحقوق محفوظة عند اللي يحفظون الحقوق';
 
 /** The product column lists every product that has a live link, so new launches appear on their own. */
-const everyProduct: Product[] = [...partnerProducts, ...teamProducts, featuredSolo];
+const everyProduct: Product[] = [...partnerProducts, ...teamProducts, featuredSolo, ...soloProducts];
 const liveProducts: FooterLink[] = everyProduct
   .filter(isLive)
   .map(p => ({ label: p.title, href: p.href!, ltr: p.ltr }));

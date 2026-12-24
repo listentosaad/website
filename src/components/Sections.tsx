@@ -117,11 +117,11 @@ export function SoloProducts() {
             </div>
           </a>
           {soloProducts.map(p => (
-            <div key={p.title} className="card card-round">
-              <span className="card-status">{p.status}</span>
+            <CardShell key={p.title} product={p} className="card card-round">
+              <Status product={p} className="card-status" />
               <Title product={p} className="card-title" />
               <span className="card-desc">{p.description}</span>
-            </div>
+            </CardShell>
           ))}
         </div>
       </div>
