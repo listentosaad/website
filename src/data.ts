@@ -14,6 +14,8 @@ export interface Product {
   href?: string;
   /** Latin titles render left-to-right but stay aligned right. */
   ltr?: boolean;
+  /** Highlights the card in the accent colour. */
+  featured?: boolean;
 }
 
 /** Status lines with a live link are highlighted in the accent colour. */
@@ -94,11 +96,12 @@ export const teamStats = [
   { value: '12', label: 'عضوًا في الفريق' },
 ];
 
-export const featuredSolo = {
+export const featuredSolo: Product = {
   status: 'موقع · founder-path.com',
   title: 'مسار المؤسس',
   description: 'خطة تعلّم منهجية لبناء شركتك الناشئة من محتوى Y\u00A0Combinator، بلا تسجيل دخول، ويُحفظ تقدمك تلقائيًا في المتصفح.',
   href: 'https://founder-path.com',
+  featured: true,
 };
 
 export const soloProducts: Product[] = [
@@ -107,6 +110,7 @@ export const soloProducts: Product[] = [
     title: 'كُنّاش',
     description: 'التطبيق الأكثر بدهية لمتابعة مهامك اليومية، يرتبط بـ Claude دون رسوم إضافية.',
     href: 'https://kunnash.alrefaai.com/',
+    featured: true,
   },
   {
     status: 'تطبيق Mac · استخدام شخصي، يُطلق للجمهور قريبًا',

@@ -57,7 +57,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .scene-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; }
 /* A dark halo keeps text readable where particles pass behind it. */
 .main { position: relative; z-index: 2; text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 16px var(--bg), 0 0 32px var(--bg); }
-.main :is(.card, .row, .feature, .btn) { text-shadow: none; }
+.main :is(.card, .row, .btn) { text-shadow: none; }
 
 .section {
   /* svh, not dvh: dvh changes as the mobile address bar slides, which
@@ -199,12 +199,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .stat-value { font-size: clamp(56px, 6vw, 96px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 15px; color: var(--muted); }
 
-.rows { display: flex; flex-direction: column; gap: 6px; }
+.rows { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 640px) { .rows { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .rows { grid-template-columns: repeat(4, 1fr); } }
 .row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px 40px;
-  align-items: baseline;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: clamp(20px, 3.5vw, 26px) clamp(22px, 4vw, 30px);
   border-radius: 16px;
   background: var(--row);
@@ -216,25 +217,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .row-status { font-size: 13px; color: var(--muted); font-weight: 500; }
 .row-status.is-live { color: var(--accent); }
 .row-title { font-size: clamp(22px, 1vw + 16px, 26px); font-weight: 600; }
-.row-desc { font-size: 16px; line-height: 1.7; color: var(--soft); }
-@media (min-width: 768px) { .row { grid-template-columns: 1fr 2fr; } }
+.row-desc { font-size: 15px; line-height: 1.7; color: var(--soft); }
 
 /* ---------- Solo products ---------- */
 
 .solo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px; }
-.feature {
-  grid-row: span 2;
-  display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 4vw, 48px);
-  padding: clamp(26px, 4vw, 40px); border-radius: 24px;
-  background: var(--accent); color: var(--bg);
-  min-height: clamp(280px, 30vw, 380px);
-  transition: transform .25s;
-}
-.feature:hover { color: var(--bg); transform: translateY(-3px); }
-.feature-status { font-size: 16px; font-weight: 600; }
-.feature-body { display: flex; flex-direction: column; gap: 16px; }
-.feature-title { font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; line-height: 1.05; }
-.feature-desc { font-size: clamp(16px, .5vw + 14px, 18px); line-height: 1.7; max-width: 460px; }
+.card-accent, .card-accent.is-link:hover { background: var(--accent); color: var(--bg); }
+.card-accent :is(.card-status, .card-status.is-live, .card-desc) { color: var(--bg); }
 
 /* ---------- Organisations ---------- */
 
