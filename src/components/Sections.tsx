@@ -107,21 +107,14 @@ export function SoloProducts() {
   return (
     <section data-scene="3" className="section">
       <div data-reveal="1" className="container column">
-        <h2 className="h2">منتجات بنيتها وحدي</h2>
+        <h2 className="h2">منتجات بنيتها</h2>
         <div className="solo-grid">
-          <a href={featuredSolo.href} className="feature">
-            <span className="feature-status">{featuredSolo.status}</span>
-            <div className="feature-body">
-              <span className="feature-title">{featuredSolo.title}</span>
-              <span className="feature-desc">{featuredSolo.description}</span>
-            </div>
-          </a>
-          {soloProducts.map(p => (
-            <div key={p.title} className="card card-round">
-              <span className="card-status">{p.status}</span>
+          {[featuredSolo, ...soloProducts].map(p => (
+            <CardShell key={p.title} product={p} className={`card card-round${p.featured ? ' card-accent' : ''}`}>
+              <Status product={p} className="card-status" />
               <Title product={p} className="card-title" />
               <span className="card-desc">{p.description}</span>
-            </div>
+            </CardShell>
           ))}
         </div>
       </div>
