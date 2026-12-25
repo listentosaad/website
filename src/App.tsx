@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Contact, Hero, Organisations, PartnerProducts, SoloProducts, TeamProducts } from './components/Sections';
-import { useReveal } from './hooks/useReveal';
+import { Career, Contact, Hero, PartnerProducts, SoloProducts, TeamProducts } from './components/Sections';
 import { ParticleScene, type Density, type Motion } from './scene/ParticleScene';
 
 interface Props {
@@ -18,9 +17,8 @@ export default function App({ density = 'medium', motion = 'normal', trails = tr
   const sceneRef = useRef<ParticleScene | null>(null);
   const [active, setActive] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [wide, setWide] = useState(() => innerWidth >= WIDE_MIN);
-
-  useReveal();
 
   useEffect(() => {
     const scene = new ParticleScene(canvasRef.current!, { density, motion, trails, onActiveChange: setActive });
@@ -47,17 +45,17 @@ export default function App({ density = 'medium', motion = 'normal', trails = tr
 
   return (
     <div dir="rtl" className="page">
-      <canvas ref={canvasRef} className="scene-canvas" />
+      <canvas ref={canvasRef} className="scene-canvas" aria-hidden="true" />
       <Header active={active} wide={wide} soundOn={soundOn} onToggleSound={toggleSound} />
-      <main id="top" className="main">
+      <main id="top">
         <Hero />
         <PartnerProducts />
-        <TeamProducts />
+        <TeamProducts onFocusProduct={n => sceneRef.current?.setFocus(n)} />
         <SoloProducts />
-        <Organisations />
-        <Contact />
+        <Career />
+        <Contact paused={paused} />
       </main>
-      <Footer />
+      <Footer paused={paused} onTogglePaused={() => setPaused(p => !p)} />
     </div>
   );
 }

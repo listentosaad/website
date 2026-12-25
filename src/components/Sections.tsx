@@ -1,45 +1,64 @@
-import type { ReactNode } from 'react';
 import {
-  CONTACT, featuredSolo, isLive, partnerProducts, roles, soloProducts, teamProducts, teamStats, type Product,
+  CONTACT, featuredSolo, partnerProducts, roles, soloProducts, TEAM_URL, teamFact, teamProducts, type Product,
 } from '../data';
+import { Sunrise } from './Sunrise';
 
-/** Card shell: a link when the product has a URL, a plain block otherwise. */
-function CardShell({ product, className, children }: { product: Product; className: string; children: ReactNode }) {
-  return product.href
-    ? <a href={product.href} className={`${className} is-link`}>{children}</a>
-    : <div className={className}>{children}</div>;
+/** The empty box a section's particle shape is drawn into. */
+const Stage = ({ className = '' }: { className?: string }) => (
+  <div data-stage className={`stage ${className}`} aria-hidden="true" />
+);
+
+/** The product name is the link; its ::after stretches over the whole entry. */
+function ProductName({ product }: { product: Product }) {
+  const name = product.ltr ? <bdi dir="ltr">{product.title}</bdi> : product.title;
+  return <h3 className="name">{product.href ? <a href={product.href}>{name}</a> : name}</h3>;
 }
 
-function Status({ product, className }: { product: Product; className: string }) {
-  return <span className={`${className}${isLive(product) ? ' is-live' : ''}`}>{product.status}</span>;
-}
-
-function Title({ product, className }: { product: Product; className: string }) {
-  return product.ltr
-    ? <span dir="ltr" className={`${className} ltr-right`}>{product.title}</span>
-    : <span className={className}>{product.title}</span>;
-}
-
-function SocialLinks() {
+/** Live products show where they live; the rest say why there is nothing to open. */
+function Whereabouts({ product }: { product: Product }) {
+  if (!product.domain) return <p className="where">{product.status}</p>;
   return (
-    <>
+    <p className="where is-live">
+      <bdi dir="ltr">{product.domain}</bdi>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 10 2.5 2.5M2.5 8.5v-6h6" /></svg>
+    </p>
+  );
+}
+
+function Entry({ product, className = '', ...rest }: { product: Product; className?: string } & React.HTMLAttributes<HTMLLIElement>) {
+  return (
+    <li className={`entry ${className}`} {...rest}>
+      <ProductName product={product} />
+      <p className="desc">{product.description}</p>
+      <Whereabouts product={product} />
+    </li>
+  );
+}
+
+function Actions() {
+  return (
+    <div className="actions">
+      <a href={CONTACT.email} className="btn">راسلني</a>
       <a href={CONTACT.linkedin} rel="me">LinkedIn</a>
       <a href={CONTACT.x} rel="me">X</a>
       <a href={CONTACT.github} rel="me">GitHub</a>
-    </>
+    </div>
   );
 }
 
 export function Hero() {
   return (
-    <section data-scene="0" className="section hero">
-      <div data-reveal="1" className="container hero-inner">
-        <h1 className="hero-title">سعد الرفاعي</h1>
-        <p className="hero-lead">مدير منتجات وشريك مؤسس في نقوة. أحوّل الأفكار إلى منتجات تحقق إيرادات.</p>
-        <div className="link-row">
-          <a href={CONTACT.email} className="btn btn-lg">راسلني</a>
-          <SocialLinks />
-          <span className="muted">جدة، السعودية</span>
+    <section data-scene className="hero">
+      <Stage />
+      <div className="wrap">
+        <h1>سعد الرفاعي</h1>
+        <p className="hero-lead">
+          <span>مدير منتجات وشريك مؤسس في نقوة.</span>{' '}
+          <span>أحل المشكلات بمنتجات تحقق إيرادات.</span>
+        </p>
+        <div className="hero-foot">
+          <Actions />
+          <p>جدة، السعودية</p>
         </div>
       </div>
     </section>
@@ -48,56 +67,45 @@ export function Hero() {
 
 export function PartnerProducts() {
   return (
-    <section id="products" data-scene="1" className="section">
-      <div data-reveal="1" className="container partners">
-        <div className="partners-intro">
-          <h2 className="h2">منتجات مع شركاء</h2>
-          <p className="body">شاركت في تأسيس نقوة وأدير منتجاتها. نساعد المستثمرين على استثمار متوافق مع الشريعة.</p>
-          <p className="body-sm muted">بتحليل سلوك المستخدمين، رفعنا مبالغ التطهير لتصل إلى مليون ريال خلال 9 أسابيع<br /></p>
-        </div>
-        <div className="stack">
-          {partnerProducts.map(p => (
-            <CardShell key={p.title} product={p} className="card">
-              <Status product={p} className="card-status" />
-              <Title product={p} className="card-title" />
-              <span className="card-desc">{p.description}</span>
-            </CardShell>
-          ))}
-        </div>
+    <section id="products" data-scene className="partners">
+      <div className="wrap">
+        <h2>منتجات مع شركاء</h2>
+        <p className="intro">شاركت في تأسيس نقوة وأدير منتجاتها. نساعد المستثمرين والجهات على تحقيق التوافق الشرعي.</p>
+        <p className="claim">بتحليل سلوك المستخدمين، رفعنا مبالغ التطهير لتصل إلى مليون ريال خلال 9&nbsp;أسابيع</p>
+        <Stage />
+        <ul className="trio">
+          {partnerProducts.map(p => <Entry key={p.title} product={p} />)}
+        </ul>
       </div>
     </section>
   );
 }
 
-export function TeamProducts() {
+export function TeamProducts({ onFocusProduct }: { onFocusProduct: (index: number) => void }) {
   return (
-    <section data-scene="2" className="section section-tall">
-      <div data-reveal="1" className="container column">
-        <div className="team-head">
-          <div className="team-intro">
-            <h2 className="h2">منتجات مع فريقي</h2>
-            <p className="body">أدير المنتجات الرقمية والفريق التقني في مجمع وادي جدة للابتكار. نبني لرواد الأعمال والقطاع.</p>
-          </div>
-          <div className="stats">
-            {teamStats.map(s => (
-              <div key={s.label} className="stat">
-                <span className="stat-value">{s.value}</span>
-                <span className="stat-label">{s.label}</span>
-              </div>
+    <section data-scene className="team">
+      <div className="wrap">
+        <div className="team-main">
+          <h2>منتجات مع فريقي</h2>
+          <p className="intro">أدير المنتجات الرقمية والفريق التقني في مجمع وادي جدة للابتكار. نبني لرواد الأعمال والقطاع.</p>
+          <p className="fact">{teamFact}</p>
+          <a href={TEAM_URL} className="btn is-quiet team-link">اكتشف الفريق</a>
+          {/* Each product owns one node of the particle hub, which lights up with it. */}
+          <ul className="index">
+            {teamProducts.map((p, i) => (
+              <Entry
+                key={p.title}
+                product={p}
+                className={p.href ? '' : 'is-internal'}
+                onPointerEnter={() => onFocusProduct(i)}
+                onPointerLeave={() => onFocusProduct(-1)}
+                onFocus={() => onFocusProduct(i)}
+                onBlur={() => onFocusProduct(-1)}
+              />
             ))}
-          </div>
+          </ul>
         </div>
-        <div className="rows">
-          {teamProducts.map(p => (
-            <CardShell key={p.title} product={p} className="row">
-              <div className="row-head">
-                <Status product={p} className="row-status" />
-                <span className="row-title">{p.title}</span>
-              </div>
-              <span className="row-desc">{p.description}</span>
-            </CardShell>
-          ))}
-        </div>
+        <div className="team-side"><Stage /></div>
       </div>
     </section>
   );
@@ -105,53 +113,50 @@ export function TeamProducts() {
 
 export function SoloProducts() {
   return (
-    <section data-scene="3" className="section">
-      <div data-reveal="1" className="container column">
-        <h2 className="h2">منتجات بنيتها</h2>
-        <div className="solo-grid">
-          {[featuredSolo, ...soloProducts].map(p => (
-            <CardShell key={p.title} product={p} className={`card card-round${p.featured ? ' card-accent' : ''}`}>
-              <Status product={p} className="card-status" />
-              <Title product={p} className="card-title" />
-              <span className="card-desc">{p.description}</span>
-            </CardShell>
-          ))}
-        </div>
+    <section data-scene className="solo">
+      <div className="wrap">
+        <h2>منتجات بنيتها</h2>
+        <Stage />
+        <ul className="solo-list">
+          {/* Launched products share one size; the one still in private use stays smaller. */}
+          {[featuredSolo, ...soloProducts].map(p => <Entry key={p.title} product={p} className={p.href ? 'is-launched' : ''} />)}
+        </ul>
       </div>
     </section>
   );
 }
 
-export function Organisations() {
+export function Career() {
   return (
-    <section id="orgs" data-scene="4" className="section">
-      <div data-reveal="1" className="container orgs">
-        <h2 className="h2">مسيرتي</h2>
-        <div className="roles">
+    <section id="orgs" data-scene className="career">
+      <div className="wrap">
+        <div className="career-side">
+          <h2>مسيرتي</h2>
+          <Stage />
+        </div>
+        <ol className="roles">
           {roles.map(r => (
-            <div key={`${r.title}-${r.org}`} className="role">
-              <span className={`role-period${r.current ? ' is-live' : ''}`}>{r.period}</span>
-              <span className="role-title">{r.title}</span>
-              <span className="role-org">{r.org}</span>
-              {r.description && <span className="role-desc">{r.description}</span>}
-            </div>
+            <li key={`${r.title}-${r.org}`} className={r.current ? 'is-current' : ''}>
+              <h3 className="name">{r.title}</h3>
+              <p className="org">{r.org}{r.place && `، ${r.place}`}</p>
+              <p className="period">{r.period}</p>
+              {r.description && <p className="desc">{r.description}</p>}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
 }
 
-export function Contact() {
+export function Contact({ paused }: { paused: boolean }) {
   return (
-    <section id="contact" data-scene="5" className="section contact">
-      <div data-reveal="1" className="container column contact-inner">
-        <h2 className="h2 balance">لديك فكرة؟ لنطلقها.</h2>
-        <p className="contact-lead">يسعدني الحديث عن المنتجات والذكاء الاصطناعي وبناء ما يعمل.</p>
-        <div className="link-row">
-          <a href={CONTACT.email} className="btn btn-xl">راسلني</a>
-          <SocialLinks />
-        </div>
+    <section id="contact" data-scene className="contact">
+      <Sunrise paused={paused} />
+      <div className="wrap">
+        <h2>لديك فكرة؟ لنطلقها.</h2>
+        <p className="intro">نسولف سوا عن المنتجات والذكاء الاصطناعي وبناء مستقبل رائع.</p>
+        <Actions />
       </div>
     </section>
   );

@@ -8,6 +8,9 @@
 export type Vec3 = [number, number, number];
 
 const TAU = Math.PI * 2;
+/** One hub node per team product, one path stop per role. */
+export const HUB_NODES = 8;
+export const PATH_STOPS = 5;
 
 export function form(k: number, i: number, t: number, r: Float32Array, o: Vec3): void {
   const a = r[i * 4], b = r[i * 4 + 1], c = r[i * 4 + 2], d = r[i * 4 + 3];
@@ -63,16 +66,16 @@ export function form(k: number, i: number, t: number, r: Float32Array, o: Vec3):
   if (k === 3) {
     const g = i % 3, spin = t * 0.15;
     const node = (n: number): Vec3 => {
-      const an = n * TAU / 9 + spin;
+      const an = n * TAU / HUB_NODES + spin;
       return [Math.cos(an) * 1.05, 0.28 * Math.sin(n * 1.3 + t * 0.4), Math.sin(an) * 1.05];
     };
     if (g === 0) {
-      const P = node(Math.floor(a * 9)), u = (b + t * 0.3) % 1;
+      const P = node(Math.floor(a * HUB_NODES)), u = (b + t * 0.3) % 1;
       o[0] = P[0] * u; o[1] = P[1] * u; o[2] = P[2] * u;
       return;
     }
     if (g === 1) {
-      const P = node(Math.floor(a * 9)), rad = 0.08 * Math.cbrt(d), th = b * TAU, ph = Math.acos(2 * c - 1);
+      const P = node(Math.floor(a * HUB_NODES)), rad = 0.095 * Math.cbrt(d), th = b * TAU, ph = Math.acos(2 * c - 1);
       o[0] = P[0] + rad * Math.sin(ph) * Math.cos(th); o[1] = P[1] + rad * Math.cos(ph); o[2] = P[2] + rad * Math.sin(ph) * Math.sin(th);
       return;
     }
@@ -87,7 +90,7 @@ export function form(k: number, i: number, t: number, r: Float32Array, o: Vec3):
   }
 
   if (k === 4) {
-    const P = (u: number): Vec3 => [-1.2 + 2.4 * u, -0.65 + 1.3 * Math.pow(u, 1.6), 0.25 * Math.sin(u * 3.5)];
+    const P = (u: number): Vec3 => [1.2 - 2.4 * u, -0.65 + 1.3 * Math.pow(u, 1.6), 0.25 * Math.sin(u * 3.5)];
     const g = i % 3;
     if (g === 0) {
       const u = (a + t * 0.12) % 1, q = P(u), sp = 0.05;
@@ -95,8 +98,8 @@ export function form(k: number, i: number, t: number, r: Float32Array, o: Vec3):
       return;
     }
     if (g === 1) { const q = P(a); o[0] = q[0]; o[1] = q[1] + (b - 0.5) * 0.012; o[2] = q[2]; return; }
-    const q = P([0.12, 0.55, 0.96][Math.floor(b * 3)]);
-    const rr = d < 0.3 ? 0.04 * Math.cbrt(c) : 0.13 + 0.02 * Math.sin(t * 2), an = a * TAU;
+    const q = P(0.03 + 0.93 * Math.floor(b * PATH_STOPS) / (PATH_STOPS - 1));
+    const rr = d < 0.35 ? 0.035 * Math.cbrt(c) : 0.105 + 0.012 * Math.sin(t * 2), an = a * TAU;
     o[0] = q[0] + Math.cos(an) * rr; o[1] = q[1] + Math.sin(an) * rr; o[2] = q[2];
     return;
   }
@@ -132,5 +135,5 @@ export function form(k: number, i: number, t: number, r: Float32Array, o: Vec3):
   } else {
     o[0] = (a - 0.5) * 0.14; o[1] = 0.3 - c * 0.8 + bob; o[2] = (d - 0.5) * 0.06;
   }
-  rotY(t * 0.35);
+  rotY(Math.sin(t * 0.5) * 0.55);
 }

@@ -35,20 +35,19 @@ export function Header({ active, wide, soundOn, onToggleSound }: Props) {
     </a>
   ));
   const soundBtn = (
-    <button type="button" className="sound-btn" onClick={onToggleSound}>
+    <button type="button" className="quiet-btn" onClick={onToggleSound}>
       {soundOn ? 'إيقاف الصوت' : 'تشغيل الصوت'}
     </button>
   );
 
   return (
-    <div className="header-wrap">
-      <div className="header-fade" />
-      <header className="header">
+    <header className="header">
+      <div className="wrap">
         <a href="#top" className="header-name">سعد الرفاعي</a>
         {wide && <nav className="header-nav">{links}</nav>}
         <div className="header-actions">
           {wide && soundBtn}
-          <a href="#contact" className="btn btn-sm">تواصل معي</a>
+          <a href="#contact" className={`btn btn-sm${active === 0 || active === 5 ? ' is-quiet' : ''}`}>تواصل معي</a>
           {!wide && (
             <button
               type="button"
@@ -72,7 +71,7 @@ export function Header({ active, wide, soundOn, onToggleSound }: Props) {
             {soundBtn}
           </nav>
         )}
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }
