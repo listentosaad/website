@@ -243,6 +243,12 @@ export class FooterScene {
     this.sx = this.gx(narrow ? SUN_NARROW_X : SUN.x);
     this.sy = this.gy(SUN.y);
     this.sr = SUN.r * this.k;
+    const box = canvas.parentElement;
+    if (box) {
+      box.style.setProperty('--sun-x', `${this.sx}px`);
+      box.style.setProperty('--sun-y', `${this.sy}px`);
+      box.style.setProperty('--sun-r', `${this.sr}px`);
+    }
 
     this.buildRidges();
     this.buildLand();

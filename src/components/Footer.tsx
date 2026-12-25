@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { CONTACT, footerColumns, footerNote, footerTagline } from '../data';
+import { CONTACT, footerLinks, footerNote } from '../data';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { FooterScene } from '../scene/FooterScene';
 
 const SOCIAL = [
   {
@@ -24,93 +22,47 @@ const SOCIAL = [
   },
 ];
 
-export function Footer() {
+interface Props {
+  paused: boolean;
+  onTogglePaused: () => void;
+}
+
+export function Footer({ paused, onTogglePaused }: Props) {
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const stopped = paused || reduced;
-
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneRef = useRef<FooterScene | null>(null);
-  const initial = useRef({ stopped, reduced });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const scene = new FooterScene(canvas, initial.current.stopped, !initial.current.reduced);
-    sceneRef.current = scene;
-    return () => {
-      scene.dispose();
-      sceneRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    sceneRef.current?.setPaused(stopped);
-  }, [stopped]);
-
-  // With reduced motion the sun stays where it ends up instead of following the scroll.
-  useEffect(() => {
-    sceneRef.current?.setFollowScroll(!reduced);
-  }, [reduced]);
-
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <div data-reveal="1" className="container footer-top">
-          <div className="footer-brand">
-            <a href="#top" className="footer-logo">
-              <img src="/favicon.svg" alt="" width="36" height="36" />
-              <span>سعد الرفاعي</span>
+      <div className="wrap">
+        <a href="#top" className="footer-logo">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>سعد الرفاعي</span>
+        </a>
+        <nav aria-label="روابط التذييل">
+          {footerLinks.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+        </nav>
+        <ul className="footer-social">
+          {SOCIAL.map(s => (
+            <li key={s.label}>
+              <a href={s.href} rel={s.rel} aria-label={s.label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={CONTACT.email} aria-label="البريد الإلكتروني">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="is-stroke">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4.5 7.5 7.5 5.6 7.5-5.6" />
+              </svg>
             </a>
-            <p className="footer-desc">{footerTagline}</p>
-            <ul className="footer-social">
-              {SOCIAL.map(s => (
-                <li key={s.label}>
-                  <a href={s.href} rel={s.rel} aria-label={s.label}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href={CONTACT.email} aria-label="البريد الإلكتروني">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="is-stroke">
-                    <rect x="3" y="5" width="18" height="14" rx="3" />
-                    <path d="m4.5 7.5 7.5 5.6 7.5-5.6" />
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <nav className="footer-cols" aria-label="روابط التذييل">
-            {footerColumns.map((col, c) => (
-              <div key={col.title} className="footer-col">
-                <p id={`footer-col-${c}`} className="footer-col-title">{col.title}</p>
-                <ul aria-labelledby={`footer-col-${c}`}>
-                  {col.links.map(l => (
-                    <li key={l.href + l.label}>
-                      <a href={l.href} dir={l.ltr ? 'ltr' : undefined}>{l.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-
-        <div className="container footer-bar">
-          <span>{footerNote}</span>
-          {/* Motion that runs for more than 5 seconds needs a visible way to stop it (WCAG 2.2.2). */}
-          {!reduced && (
-            <button type="button" className="sound-btn motion-btn" onClick={() => setPaused(p => !p)}>
-              {paused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="footer-art">
-        <canvas ref={canvasRef} className="art-canvas" aria-hidden="true" />
+          </li>
+        </ul>
+        <p className="footer-note">{footerNote}</p>
+        {/* Motion that runs for more than 5 seconds needs a visible way to stop it (WCAG 2.2.2). */}
+        {!reduced && (
+          <button type="button" className="quiet-btn" onClick={onTogglePaused}>
+            {paused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
+          </button>
+        )}
       </div>
     </footer>
   );
